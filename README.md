@@ -85,7 +85,7 @@ et la fiche indique « Estimation non documentée ». Les valeurs d’un ensembl
 volé, les récompenses et les prix de reproductions ne sont pas des estimations
 individuelles. Les fourchettes éditoriales sont de 170–250 millions de dollars
 américains pour Le Concert et de 120–150 millions pour La Tempête sur la mer de
-Galilée. Les quatorze autres notices restent non documentées.
+Galilée. Les autres fiches ne comportent pas de fourchette de prix.
 L’accueil choisit une œuvre au hasard à chaque arrivée, y compris après un
 rechargement, en évitant celle de l’accueil précédent si le catalogue en contient
 plusieurs. Un changement de langue conserve l’œuvre affichée. Le bouton pour
@@ -105,6 +105,18 @@ Kunsthal de Rotterdam en 2012 : Le Pont de Charing Cross, Londres et Le Pont de
 Waterloo, Londres. Ces deux œuvres de la collection Triton sont datées de 1901 ;
 leur destruction éventuelle demeure incertaine. Les deux études de Degas pour le programme
 de 1884 sont deux œuvres distinctes, inventoriées `3.1.o.96` et `3.1.o.97`.
+
+Cinq autres tableaux portent le catalogue à 21 œuvres. La Femme à l’éventail,
+Paysage d’Auvers-sur-Oise et Fleurs de pavot sont signalés comme volés.
+Les archives conservent aussi Femme juive aux oranges, retrouvée en 2010 et
+revenue à Varsovie en 2011, et le Portrait d’Adele Bloch-Bauer I, restitué aux
+héritiers de Ferdinand Bloch-Bauer en 2006.
+
+Pour les œuvres de statut `found`, la présence d’une année de restitution
+documentée (`restitutionYear`) précise le libellé « Restituée ». Pour le portrait
+de Klimt, `kind: "seizure"` sur l’évènement indique que l’année 1938 est celle
+de la spoliation. La date de disparition du tableau de Gierymski reste connue
+à l’année près.
 
 Pour chaque œuvre, ajouter `public/ressources/oeuvres/<id-œuvre>.md`, avec le
 texte français suivi de la traduction anglaise après la ligne `<!-- en -->`.

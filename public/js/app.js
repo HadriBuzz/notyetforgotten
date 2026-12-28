@@ -165,10 +165,14 @@ window.initNYF = function initNYF(catalogue, dictionaries, embeddedDetails) {
     return Object.hasOwn(statusLabels, artwork.statusId) ? artwork.statusId : 'unknown';
   }
 
-  function renderArtworkStatus(element, artwork) {
+  function statusText(artwork) {
     const status = artworkStatus(artwork);
-    element.dataset.status = status;
-    element.textContent = t(statusLabels[status]);
+    return t(status === 'found' && artwork.restitutionYear ? 'statusRestituted' : statusLabels[status]);
+  }
+
+  function renderArtworkStatus(element, artwork) {
+    element.dataset.status = artworkStatus(artwork);
+    element.textContent = statusText(artwork);
   }
 
   function setImage(image, artwork) {
@@ -255,6 +259,9 @@ window.initNYF = function initNYF(catalogue, dictionaries, embeddedDetails) {
     select('[data-work-credit]').textContent = artwork.image.credit;
     select('[data-work-image-source]').href = artwork.image.sourceUrl;
     const event = localize(events.get(artwork.disappearanceEventId), 'events');
+    root.querySelectorAll('[data-i18n="disappearance"]').forEach((label) => {
+      label.textContent = t(event.kind === 'seizure' ? 'seizure' : 'disappearance');
+    });
     renderDate(select('[data-work-disappearance-date]'), event.date);
     select('[data-work-circumstances]').textContent = event.cause;
     const image = select('[data-work-image]');
@@ -347,6 +354,10 @@ window.initNYF = function initNYF(catalogue, dictionaries, embeddedDetails) {
 
   function renderEvent() {
     const event = localize(events.get(state.eventId), 'events');
+    if (event.kind === 'seizure') {
+      select('[data-i18n="eventSection"]').textContent = t('seizure');
+      select('[data-i18n-aria="eventSection"]').setAttribute('aria-label', t('seizure'));
+    }
     select('[data-event-title]').textContent = event.title;
     renderDate(select('[data-event-date]'), event.date);
     select('[data-event-location]').textContent = event.location;
@@ -396,6 +407,12 @@ window.initNYF = function initNYF(catalogue, dictionaries, embeddedDetails) {
       hint.className = 'nyf-caption-small';
       hint.textContent = artwork.id === currentArtwork()?.id ? t('currentArtwork') : `${t('readStory')} ↗`;
       entry.append(zoom, artist, heading, hint);
+      if (artwork.statusId === 'found') {
+        const status = document.createElement('span');
+        status.className = 'nyf-state';
+        renderArtworkStatus(status, artwork);
+        entry.append(status);
+      }
       const valuation = document.createElement('p');
       valuation.className = 'nyf-caption-small';
       const valuationYear = validValuation(artwork)?.source?.date.slice(0, 4);
@@ -411,6 +428,7 @@ window.initNYF = function initNYF(catalogue, dictionaries, embeddedDetails) {
     select('[data-lightbox-title]').textContent = `${artwork.title} · ${artwork.date}`;
     select('[data-lightbox-artist]').textContent = artwork.artist;
     const event = events.get(artwork.disappearanceEventId);
+    select('[data-i18n="disappearanceDate"]').textContent = t(event.kind === 'seizure' ? 'seizureDate' : 'disappearanceDate');
     renderDate(select('[data-lightbox-disappearance-date]'), event.date);
     select('[data-lightbox-credit]').textContent = artwork.image.credit;
     select('[data-lightbox-image]').alt = artwork.image.alt;
@@ -450,7 +468,7 @@ window.initNYF = function initNYF(catalogue, dictionaries, embeddedDetails) {
     });
     if (announce) {
       select('[data-nyf-status]').textContent = state.screen === 'work'
-        ? `${artwork.title}, ${artwork.artist}. ${t(statusLabels[artworkStatus(artwork)])}.`
+        ? `${artwork.title}, ${artwork.artist}. ${statusText(artwork)}.`
         : state.screen === 'event' ? localize(events.get(state.eventId), 'events').title
         : state.screen === 'artist' ? localize(artists.get(state.artistId), 'artists').name
         : state.screen === 'about' ? t('aboutSection')

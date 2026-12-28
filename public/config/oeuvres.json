@@ -49,6 +49,109 @@
           "url": "https://www.dutchnews.nl/2013/07/stolen_kunsthal_paintings_thre/"
         }
       ]
+    },
+    {
+      "id": "mam-paris-2010",
+      "date": "2010-05-20",
+      "title": "Le vol au musée d’Art moderne de la Ville de Paris",
+      "cause": "Vol au musée d’Art moderne de la Ville de Paris",
+      "location": "Paris, France",
+      "description": "Dans la nuit du 19 au 20 mai 2010, un cambrioleur emporte cinq toiles de Braque, Léger, Matisse, Modigliani et Picasso. En 2017, au procès, l’un des prévenus affirme avoir détruit les tableaux. Son témoignage est contesté. Le sort des cinq œuvres reste incertain.",
+      "sources": [
+        {
+          "label": "INTERPOL · Avis de recherche des cinq tableaux",
+          "url": "https://www.culture.gouv.fr/Media/Thematiques/Circulation-des-biens-culturels/Files/Ressources-doc-Bilans/Tableaux-de-maitres-vole-dans-le-Musee-d-art-moderne-de-Paris"
+        },
+        {
+          "label": "Associated Press, The Guardian · Les témoignages au procès, 2017",
+          "url": "https://www.theguardian.com/world/2017/jan/31/paris-art-theft-spider-man-trial-picasso-matisse-thrown-away"
+        }
+      ]
+    },
+    {
+      "id": "ashmolean-1999",
+      "date": "1999-12-31",
+      "title": "Le vol de la Saint-Sylvestre à l’Ashmolean Museum",
+      "cause": "Vol à l’Ashmolean Museum",
+      "location": "Oxford, Royaume-Uni",
+      "description": "Le 31 décembre 1999, pendant le feu d’artifice qui marque le passage à l’an 2000, un voleur s’introduit dans l’Ashmolean Museum. Il emporte le paysage de Cézanne. Le FBI le répertorie sous le numéro 01154.",
+      "sources": [
+        {
+          "label": "The Guardian · Le cambriolage du musée, janvier 2000",
+          "url": "https://www.theguardian.com/uk/2000/jan/03/johnezard"
+        },
+        {
+          "label": "Société Paul Cezanne · Catalogue raisonné, FWN 134",
+          "url": "https://www.cezannecatalogue.com/catalogue/entry.php?id=396"
+        },
+        {
+          "label": "FBI · National Stolen Art File, fiche 01154",
+          "url": "https://artcrimes.fbi.gov/nsaf/auvers-sur-oise"
+        }
+      ]
+    },
+    {
+      "id": "khalil-2010",
+      "date": "2010-08-21",
+      "title": "Le second vol des Fleurs de pavot au musée Khalil",
+      "cause": "Vol au musée Mohamed Mahmoud Khalil",
+      "location": "Gizeh, Grand Caire, Égypte",
+      "description": "Le 21 août 2010, pendant les heures d’ouverture du musée, la toile est découpée dans son cadre. Le ministre égyptien de la Culture annonce sa découverte à l’aéroport du Caire, puis dément l’information le jour même. En 2025, The Art Newspaper la signale toujours manquante.",
+      "sources": [
+        {
+          "label": "Associated Press, CBS News · Le démenti du 21 août 2010",
+          "url": "https://www.cbsnews.com/news/van-gogh-painting-not-recovered-search-goes-on/"
+        },
+        {
+          "label": "Martin Bailey, The Art Newspaper · Les deux vols du tableau, 2021",
+          "url": "https://www.theartnewspaper.com/2021/05/21/how-a-van-gogh-painting-was-stolen-from-a-cairo-museumnot-once-but-twice"
+        },
+        {
+          "label": "Martin Bailey, The Art Newspaper · Les Van Gogh encore recherchés, 2025",
+          "url": "https://www.theartnewspaper.com/2025/01/31/how-many-van-goghs-have-been-stolenand-where-are-they-now"
+        }
+      ]
+    },
+    {
+      "id": "bloch-bauer-1938",
+      "date": "1938",
+      "title": "La spoliation de la collection Bloch-Bauer",
+      "cause": "Saisie par les nazis de la collection de Ferdinand Bloch-Bauer",
+      "location": "Vienne, Autriche",
+      "description": "En 1938, les nazis saisissent des œuvres de la collection de Ferdinand Bloch-Bauer à Vienne. Le premier portrait d’Adele par Klimt entre au Belvédère en 1941. En 2006, l’Autriche restitue cinq tableaux de Klimt aux héritiers de Ferdinand Bloch-Bauer.",
+      "sources": [
+        {
+          "label": "Neue Galerie New York · Provenance et dimensions",
+          "url": "https://artsandculture.google.com/asset/adele-bloch-bauer-i-gustav-klimt/8AGgCo0-kGh2aw?hl=en"
+        },
+        {
+          "label": "The Guardian · L’arbitrage sur les cinq Klimt, janvier 2006",
+          "url": "https://www.theguardian.com/world/2006/jan/17/austria.arts"
+        },
+        {
+          "label": "Neue Galerie New York · Adele et son portrait",
+          "url": "https://www.neuegalerie.org/womaningold"
+        }
+      ],
+      "kind": "seizure"
+    },
+    {
+      "id": "varsovie-mnw-1944",
+      "date": "1944",
+      "title": "Le pillage du musée national de Varsovie",
+      "cause": "Disparition lors du pillage du musée national de Varsovie",
+      "location": "Varsovie, Pologne",
+      "description": "En 1944, pendant l’insurrection de Varsovie, on voit encore la marchande d’oranges de Gierymski au musée. Après l’écrasement de l’insurrection, les forces allemandes pillent les collections. La trace de la toile se perd jusqu’à sa réapparition en Allemagne en 2010.",
+      "sources": [
+        {
+          "label": "Musée national de Varsovie · Dix ans après le retour du tableau",
+          "url": "https://mnw.pl/aktualnosci/10-lat-od-powrotu-pomaranczarki-do-mnw"
+        },
+        {
+          "label": "Musée national de Varsovie · Notice de la toile MP 5526",
+          "url": "https://artsandculture.google.com/asset/%C5%BByd%C3%B3wka-z-pomara%C5%84czami-pomara%C5%84czarka-aleksander-gierymski/fgFHFZ6NFcnlog"
+        }
+      ]
     }
   ],
   "artworks": [
@@ -774,6 +877,261 @@
         }
       ],
       "valuation": null
+    },
+    {
+      "id": "modigliani-femme-eventail",
+      "artistId": "amedeo-modigliani",
+      "disappearanceEventId": "mam-paris-2010",
+      "artist": "Amedeo Modigliani",
+      "date": "1919",
+      "dimensions": "100 × 65 cm",
+      "statusId": "stolen",
+      "statusCertainty": "confirmed",
+      "title": "La Femme à l’éventail",
+      "medium": "Huile sur toile",
+      "collection": "Musée d’Art moderne de la Ville de Paris",
+      "archive": "Archive · Paris · 20 mai 2010",
+      "headline": "Un éventail à hauteur d’épaule.",
+      "story": [
+        "Les doigts de Lunia Czechowska se referment sur le manche d’un éventail blanc. Les plis s’ouvrent contre sa robe jaune. De l’autre côté du tableau, le bras au repos dessine une longue courbe qui descend jusqu’au bord de la toile.",
+        "Modigliani a peint Lunia à plusieurs reprises. Dans ce portrait de 1919, il incline légèrement sa tête et prolonge la ligne du cou sur le rouge du mur. À peine esquissés, les yeux semblent regarder au-delà de nous.",
+        "Le 20 mai 2010, ce portrait disparaît du musée d’Art moderne de la Ville de Paris avec quatre autres tableaux. Son sort reste inconnu."
+      ],
+      "statusNote": "Destruction évoquée au procès, sans confirmation.",
+      "image": {
+        "src": "assets/oeuvres/modigliani-femme-eventail/miniature.jpg",
+        "previewLargeSrc": "assets/oeuvres/modigliani-femme-eventail/apercu.webp",
+        "alt": "Lunia Czechowska en robe jaune tient un éventail blanc ouvert contre son épaule, devant un mur rouge.",
+        "width": 626,
+        "height": 1000,
+        "largeSrc": "assets/oeuvres/modigliani-femme-eventail/large.webp",
+        "largeWidth": 1502,
+        "largeHeight": 2400,
+        "credit": "The Yorck Project / Wikimedia Commons · Domaine public",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amedeo_Modigliani_028.jpg",
+        "originalSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Amedeo_Modigliani_028.jpg"
+      },
+      "sources": [
+        {
+          "label": "INTERPOL · Avis de recherche des cinq tableaux",
+          "url": "https://www.culture.gouv.fr/Media/Thematiques/Circulation-des-biens-culturels/Files/Ressources-doc-Bilans/Tableaux-de-maitres-vole-dans-le-Musee-d-art-moderne-de-Paris"
+        },
+        {
+          "label": "Christie’s · Lunia Czechowska dans les portraits de Modigliani",
+          "url": "https://www.christies.com/en/lot/lot-6202461"
+        },
+        {
+          "label": "Associated Press, The Guardian · Les témoignages au procès, 2017",
+          "url": "https://www.theguardian.com/world/2017/jan/31/paris-art-theft-spider-man-trial-picasso-matisse-thrown-away"
+        },
+        {
+          "label": "TF1 Info · Quatorze ans après le vol, 2024",
+          "url": "https://www.tf1info.fr/traditions-et-patrimoine/enquete-casse-spectaculaire-au-musee-d-art-moderne-de-2010-picasso-matisse-modigliani-braque-leger-14-annees-de-mystere-2335737.html"
+        }
+      ],
+      "valuation": null
+    },
+    {
+      "id": "cezanne-auvers",
+      "artistId": "paul-cezanne",
+      "disappearanceEventId": "ashmolean-1999",
+      "artist": "Paul Cézanne",
+      "date": "1879–1880",
+      "dimensions": "46 × 55 cm",
+      "statusId": "stolen",
+      "statusCertainty": "confirmed",
+      "title": "Paysage d’Auvers-sur-Oise",
+      "medium": "Huile sur toile",
+      "collection": "Ashmolean Museum, Oxford · legs Richard et Sophie Walzer",
+      "archive": "Archive · Oxford · 31 décembre 1999",
+      "headline": "Un village entre deux bandes de vert.",
+      "story": [
+        "Un mur clair traverse le bas du village. Par endroits, les façades des maisons se confondent avec lui. L’œil suit cette ligne, la perd derrière les arbres et la retrouve au pied d’un toit orangé.",
+        "Le nom d’Auvers-sur-Oise accompagne cette toile depuis longtemps. Le lieu exact reste pourtant incertain. Le catalogue raisonné de Cézanne la date de 1879–1880 et lui donne un titre plus ouvert, Groupe de maisons, paysage d’île de France.",
+        "Le soir du 31 décembre 1999, à Oxford, un voleur emporte le tableau de l’Ashmolean Museum pendant le feu d’artifice. Le paysage figure toujours parmi les œuvres recherchées par le FBI."
+      ],
+      "image": {
+        "src": "assets/oeuvres/cezanne-auvers/miniature.jpg",
+        "previewLargeSrc": "assets/oeuvres/cezanne-auvers/apercu.webp",
+        "alt": "Au creux de collines vertes, des arbres alternent avec des maisons claires aux toits gris ou orangés, sous un ciel nuageux.",
+        "width": 1000,
+        "height": 853,
+        "largeSrc": "assets/oeuvres/cezanne-auvers/large.webp",
+        "largeWidth": 1406,
+        "largeHeight": 1200,
+        "credit": "Société Paul Cezanne / Wikimedia Commons · Domaine public",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Auvers-sur-Oise_Paul_Cezanne.png",
+        "originalSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/View_of_Auvers-sur-Oise_Paul_Cezanne.png"
+      },
+      "sources": [
+        {
+          "label": "Société Paul Cezanne · Catalogue raisonné, FWN 134",
+          "url": "https://www.cezannecatalogue.com/catalogue/entry.php?id=396"
+        },
+        {
+          "label": "The Guardian · Le cambriolage du musée, janvier 2000",
+          "url": "https://www.theguardian.com/uk/2000/jan/03/johnezard"
+        },
+        {
+          "label": "FBI · National Stolen Art File, fiche 01154",
+          "url": "https://artcrimes.fbi.gov/nsaf/auvers-sur-oise"
+        }
+      ],
+      "valuation": null
+    },
+    {
+      "id": "van-gogh-fleurs-de-pavot",
+      "artistId": "vincent-van-gogh",
+      "disappearanceEventId": "khalil-2010",
+      "artist": "Vincent van Gogh",
+      "date": "1886 ou 1887",
+      "dimensions": "65 × 54 cm",
+      "statusId": "stolen",
+      "statusCertainty": "confirmed",
+      "title": "Fleurs de pavot",
+      "medium": "Huile sur toile",
+      "collection": "Musée Mohamed Mahmoud Khalil, Gizeh",
+      "archive": "Archive · Le Caire · 21 août 2010",
+      "headline": "Deux fleurs rouges au bord du bouquet.",
+      "story": [
+        "Le jaune domine presque toute la moitié haute du tableau. Sur la gauche, deux pavots rouges s’écartent du bouquet. L’un nous fait face, l’autre penche vers la table où quelques fleurs sont tombées.",
+        "À Paris, Vincent van Gogh multiplie les bouquets pour étudier les rapports entre les couleurs. Ici, la peinture épaisse accroche la lumière sur les pétales. Dans l’ombre, on distingue à peine le col du vase.",
+        "Déjà volée puis retrouvée, la toile disparaît de nouveau le 21 août 2010 au musée Khalil. Ce jour-là, la nouvelle de sa découverte à l’aéroport du Caire circule quelques heures avant d’être démentie."
+      ],
+      "statusNote": "Second vol, sans récupération confirmée.",
+      "image": {
+        "src": "assets/oeuvres/van-gogh-fleurs-de-pavot/miniature.jpg",
+        "previewLargeSrc": "assets/oeuvres/van-gogh-fleurs-de-pavot/apercu.webp",
+        "alt": "Un bouquet de petites fleurs jaunes et de pavots rouges se détache sur un fond brun, dans un vase sombre entouré de fleurs tombées.",
+        "width": 538,
+        "height": 640,
+        "credit": "Wikimedia Commons · Domaine public",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Vase_mit_Pechnelken.jpeg",
+        "originalSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Van_Gogh_-_Vase_mit_Pechnelken.jpeg"
+      },
+      "sources": [
+        {
+          "label": "The Vincent van Gogh Gallery · Vase with Viscaria, F 324a",
+          "url": "https://vggallery.com/painting/p_0324a.htm"
+        },
+        {
+          "label": "Martin Bailey, The Art Newspaper · Les deux vols du tableau, 2021",
+          "url": "https://www.theartnewspaper.com/2021/05/21/how-a-van-gogh-painting-was-stolen-from-a-cairo-museumnot-once-but-twice"
+        },
+        {
+          "label": "Associated Press, CBS News · Le démenti du 21 août 2010",
+          "url": "https://www.cbsnews.com/news/van-gogh-painting-not-recovered-search-goes-on/"
+        },
+        {
+          "label": "Martin Bailey, The Art Newspaper · Les Van Gogh encore recherchés, 2025",
+          "url": "https://www.theartnewspaper.com/2025/01/31/how-many-van-goghs-have-been-stolenand-where-are-they-now"
+        }
+      ],
+      "valuation": null
+    },
+    {
+      "id": "klimt-adele-bloch-bauer-i",
+      "artistId": "gustav-klimt",
+      "disappearanceEventId": "bloch-bauer-1938",
+      "artist": "Gustav Klimt",
+      "date": "1907",
+      "dimensions": "140 × 140 cm",
+      "statusId": "found",
+      "statusCertainty": "confirmed",
+      "restitutionYear": 2006,
+      "title": "Portrait d’Adele Bloch-Bauer I",
+      "medium": "Huile, or et argent sur toile",
+      "collection": "Neue Galerie New York",
+      "archive": "Archive · Vienne · 1938",
+      "headline": "Là où la robe se confond avec le fauteuil.",
+      "story": [
+        "Les mains d’Adele se rejoignent près de son visage. On peut suivre la ligne d’un bras jusqu’au bracelet. Plus bas, le regard se perd entre la robe, le fauteuil et le mur, dans un même éclat d’or.",
+        "À Vienne, Adele Bloch-Bauer tient salon et réunit avec son mari Ferdinand une collection d’art. Klimt commence à dessiner son portrait en 1903. Plus de cent études préparatoires subsistent. Le tableau achevé en 1907 prend place dans les appartements d’Adele.",
+        "En 1938, les nazis spolient Ferdinand Bloch-Bauer. Pendant des décennies, le public peut voir le portrait à Vienne, tandis que la famille en est dépossédée. En 2006, l’Autriche le restitue aux héritiers. La Neue Galerie de New York l’acquiert la même année."
+      ],
+      "statusNote": "Restitution aux héritiers de Ferdinand Bloch-Bauer en 2006.",
+      "image": {
+        "src": "assets/oeuvres/klimt-adele-bloch-bauer-i/miniature.jpg",
+        "previewLargeSrc": "assets/oeuvres/klimt-adele-bloch-bauer-i/apercu.webp",
+        "alt": "Adele Bloch-Bauer, les mains jointes près du visage, porte une robe ornée de triangles et d’yeux sur un fond de spirales dorées.",
+        "width": 1000,
+        "height": 1000,
+        "largeSrc": "assets/oeuvres/klimt-adele-bloch-bauer-i/large.webp",
+        "largeWidth": 2036,
+        "largeHeight": 2035,
+        "credit": "Neue Galerie New York / Wikimedia Commons · Domaine public",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt%2C_1907%2C_Adele_Bloch-Bauer_I%2C_Neue_Galerie_New_York.jpg",
+        "originalSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/Gustav_Klimt%2C_1907%2C_Adele_Bloch-Bauer_I%2C_Neue_Galerie_New_York.jpg"
+      },
+      "sources": [
+        {
+          "label": "Neue Galerie New York · Adele et son portrait",
+          "url": "https://www.neuegalerie.org/womaningold"
+        },
+        {
+          "label": "Neue Galerie New York · Provenance et dimensions",
+          "url": "https://artsandculture.google.com/asset/adele-bloch-bauer-i-gustav-klimt/8AGgCo0-kGh2aw?hl=en"
+        },
+        {
+          "label": "The Guardian · L’arbitrage sur les cinq Klimt, janvier 2006",
+          "url": "https://www.theguardian.com/world/2006/jan/17/austria.arts"
+        },
+        {
+          "label": "Albertina, Vienne · Notice et dimensions",
+          "url": "https://digitalepublikationen.albertina.at/objects/19-640387/bildnis-adele-blochbauer-i"
+        }
+      ],
+      "valuation": null
+    },
+    {
+      "id": "gierymski-femme-juive-aux-oranges",
+      "artistId": "aleksander-gierymski",
+      "disappearanceEventId": "varsovie-mnw-1944",
+      "artist": "Aleksander Gierymski",
+      "date": "1880–1881",
+      "dimensions": "65 × 54 cm",
+      "statusId": "found",
+      "statusCertainty": "confirmed",
+      "inventoryNumber": "MP 5526",
+      "title": "Femme juive aux oranges",
+      "medium": "Huile sur toile",
+      "collection": "Musée national de Varsovie",
+      "archive": "Archive · Varsovie · 1944",
+      "headline": "Des oranges dans la brume de Varsovie.",
+      "story": [
+        "La marchande porte au creux de chaque bras un grand panier. Ses mains se rejoignent sur un ouvrage de laine claire. Derrière la balustrade, les toits et les clochers se perdent dans un gris bleuté.",
+        "Gierymski place la femme face à nous. Le rouge du châle remonte jusqu’à son menton. D’un panier à l’autre, les oranges font courir une ligne de lumière au bas du tableau.",
+        "En 1944, la toile disparaît du musée national de Varsovie. En 2010, on reconnaît le tableau dans un catalogue de vente allemand. Le 27 juillet 2011, la marchande retrouve le musée. Plusieurs mois de restauration l’attendent."
+      ],
+      "statusNote": "Identifiée en 2010 et de retour à Varsovie en 2011.",
+      "image": {
+        "src": "assets/oeuvres/gierymski-femme-juive-aux-oranges/miniature.jpg",
+        "previewLargeSrc": "assets/oeuvres/gierymski-femme-juive-aux-oranges/apercu.webp",
+        "alt": "Une marchande au châle brun et rouge porte deux paniers d’oranges aux bras. Derrière elle, les toits de Varsovie se fondent dans la brume.",
+        "width": 837,
+        "height": 1000,
+        "largeSrc": "assets/oeuvres/gierymski-femme-juive-aux-oranges/large.webp",
+        "largeWidth": 2009,
+        "largeHeight": 2400,
+        "credit": "Muzeum Narodowe w Warszawie / Wikimedia Commons · Domaine public",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aleksander_Gierymski%2C_%C5%BByd%C3%B3wka_z_pomara%C5%84czami.jpg",
+        "originalSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/Aleksander_Gierymski%2C_%C5%BByd%C3%B3wka_z_pomara%C5%84czami.jpg"
+      },
+      "sources": [
+        {
+          "label": "Musée national de Varsovie · Notice de la toile MP 5526",
+          "url": "https://artsandculture.google.com/asset/%C5%BByd%C3%B3wka-z-pomara%C5%84czami-pomara%C5%84czarka-aleksander-gierymski/fgFHFZ6NFcnlog"
+        },
+        {
+          "label": "Musée national de Varsovie · Dix ans après le retour du tableau",
+          "url": "https://mnw.pl/aktualnosci/10-lat-od-powrotu-pomaranczarki-do-mnw"
+        },
+        {
+          "label": "Wikimedia Commons · Description de la reproduction et dimensions",
+          "url": "https://commons.wikimedia.org/wiki/File:Aleksander_Gierymski%2C_%C5%BByd%C3%B3wka_z_pomara%C5%84czami.jpg"
+        }
+      ],
+      "valuation": null
     }
   ],
   "artists": [
@@ -820,6 +1178,26 @@
     {
       "id": "claude-monet",
       "name": "Claude Monet",
+      "kind": "artist"
+    },
+    {
+      "id": "amedeo-modigliani",
+      "name": "Amedeo Modigliani",
+      "kind": "artist"
+    },
+    {
+      "id": "paul-cezanne",
+      "name": "Paul Cézanne",
+      "kind": "artist"
+    },
+    {
+      "id": "gustav-klimt",
+      "name": "Gustav Klimt",
+      "kind": "artist"
+    },
+    {
+      "id": "aleksander-gierymski",
+      "name": "Aleksander Gierymski",
       "kind": "artist"
     }
   ]
