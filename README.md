@@ -27,7 +27,7 @@ Les fichiers du site se trouvent dans `public/`.
 - `index.html` : structure des écrans, sans les notices des œuvres.
 - `config/oeuvres.json` : catalogue, œuvre d’accueil, récits, images et sources.
 - `config/translations/fr.json` : textes de l’interface en français.
-- `config/translations/en.json` : interface, notices et événements en anglais.
+- `config/translations/en.json` : interface, notices et évènements en anglais.
 - `ressources/oeuvres/<id-œuvre>.md` : détails et sources de la modale « En savoir plus sur l’œuvre ».
 - `assets/styles.css` : palette papier et olive, typographie et mise en page mobile.
 - `assets/oeuvres/<id-œuvre>/` : reproductions locales regroupées par œuvre :
@@ -55,6 +55,13 @@ Le nom de l’œuvre est le titre principal de la fiche ; `headline` fournit le
 sous-titre poétique, affiché plus petit. Les reproductions conservent leurs
 proportions, sans recadrage, et occupent davantage de largeur sur les grands écrans.
 
+Les onglets « Artistes » (`#artistes`) et « Évènements » (`#evenements`)
+ouvrent chacun une page dédiée. Seuls les artistes identifiés (`kind: "artist"`)
+figurent dans la liste, par ordre alphabétique. Les évènements sont
+classés du plus ancien au plus récent. Chaque ligne indique le nombre d’œuvres
+dans la galerie et ouvre la page correspondante. On peut ensuite revenir à
+la liste ou à la dernière œuvre consultée sans perdre son parcours de visite.
+
 La liste `artists` du catalogue définit les artistes par un `id` stable et un
 `name` commun à leurs notices. Chaque œuvre référence ce regroupement par
 `artistId` ; les regroupements ne sont pas déduits du texte traduit du nom.
@@ -64,7 +71,8 @@ ouvrir une autre œuvre poursuit l’historique de visite. Images agrandies,
 traductions et transitions fonctionnent aussi sur ces pages.
 Pour les créateurs inconnus, `kind: "origin"` présente une origine culturelle ;
 `kind: "after"` conserve une attribution « d’après » sans la confondre avec une
-exécution directe. Les noms traduits sont dans `artists` de `en.json`.
+exécution directe. Ces mentions restent visibles sans lien sur les fiches
+des œuvres. Les noms traduits sont dans `artists` de `en.json`.
 
 La ligne « Estimation » affiche une fourchette de prix. Le champ
 optionnel `valuation` contient `minimum`, `maximum`, `currency` (code ISO de la
@@ -84,10 +92,10 @@ plusieurs. Un changement de langue conserve l’œuvre affichée. Le bouton pour
 commencer la visite ouvre l’œuvre présentée sur cet accueil.
 
 Chaque œuvre référence un `disappearanceEventId` dans la liste `events` du même
-catalogue. Un événement définit la date (année `1945` ou date `1990-03-18`),
+catalogue. Un évènement définit la date (année `1945` ou date `1990-03-18`),
 les circonstances de la disparition, son contexte et ses sources. La fiche affiche
 la date et les circonstances dans la ligne « Disparition ».
-Les œuvres du même événement sont regroupées automatiquement, sans déduire un
+Les œuvres du même évènement sont regroupées automatiquement, sans déduire un
 lien à partir de leur seule date.
 Les informations incertaines restent signalées comme telles.
 Le catalogue réunit les treize pièces du vol Gardner de 1990 (cinq peintures,
@@ -116,7 +124,7 @@ Le lien « Soutenir le projet » du pied de page ouvre l’écran `#soutenir`.
 Cet écran annonce que les options de soutien sont en cours de création.
 
 Le clic sur une image ouvre une visionneuse, sur l’accueil, la fiche d’œuvre et la
-page d’événement. `image.largeSrc` fournit la reproduction en meilleure résolution ;
+page d’évènement. `image.largeSrc` fournit la reproduction en meilleure résolution ;
 la petite image sert de repli si elle n’est pas disponible. La visionneuse occupe
 toute la fenêtre et agrandit la reproduction au maximum sans la recadrer.
 L’auteur et la date de disparition sont indiqués dans son en-tête, séparément
@@ -133,7 +141,7 @@ les liens « Revenir à l’entrée » ont été retirés.
 
 Le bouton EN/FR change l’ensemble des contenus sans modifier le parcours de visite.
 La préférence de langue est conservée dans le navigateur. Pour traduire une nouvelle
-œuvre ou un nouvel événement, ajouter son identifiant à `artworks` ou `events` dans
+œuvre ou un nouvel évènement, ajouter son identifiant à `artworks` ou `events` dans
 `config/translations/en.json`. Les notices françaises du catalogue servent de repli.
 
 La visite privilégie les œuvres encore inédites dans le parcours courant. Une
