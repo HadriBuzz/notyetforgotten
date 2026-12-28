@@ -55,6 +55,13 @@ Le nom de l’œuvre est le titre principal de la fiche ; `headline` fournit le
 sous-titre poétique, affiché plus petit. Les reproductions conservent leurs
 proportions, sans recadrage, et occupent davantage de largeur sur les grands écrans.
 
+Les onglets « Artistes » (`#artistes`) et « Évènements » (`#evenements`)
+ouvrent chacun une page dédiée. Seuls les artistes identifiés (`kind: "artist"`)
+figurent dans la liste, par ordre alphabétique. Les évènements sont
+classés du plus ancien au plus récent. Chaque ligne indique le nombre d’œuvres
+dans la galerie et ouvre la page correspondante. On peut ensuite revenir à
+la liste ou à la dernière œuvre consultée sans perdre son parcours de visite.
+
 La liste `artists` du catalogue définit les artistes par un `id` stable et un
 `name` commun à leurs notices. Chaque œuvre référence ce regroupement par
 `artistId` ; les regroupements ne sont pas déduits du texte traduit du nom.
@@ -64,7 +71,8 @@ ouvrir une autre œuvre poursuit l’historique de visite. Images agrandies,
 traductions et transitions fonctionnent aussi sur ces pages.
 Pour les créateurs inconnus, `kind: "origin"` présente une origine culturelle ;
 `kind: "after"` conserve une attribution « d’après » sans la confondre avec une
-exécution directe. Les noms traduits sont dans `artists` de `en.json`.
+exécution directe. Ces mentions restent visibles sans lien sur les fiches
+des œuvres. Les noms traduits sont dans `artists` de `en.json`.
 
 La ligne « Estimation » affiche une fourchette de prix. Le champ
 optionnel `valuation` contient `minimum`, `maximum`, `currency` (code ISO de la

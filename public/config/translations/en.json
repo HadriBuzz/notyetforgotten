@@ -5,6 +5,12 @@
     "brandHome": "Not Yet Forgotten (NYF), home",
     "mainNavigation": "Main navigation",
     "explore": "Explore",
+    "browseArtists": "Artists",
+    "browseEvents": "Events",
+    "allArtists": "All artists",
+    "allEvents": "All events",
+    "workCountOne": "{count} artwork",
+    "workCountMany": "{count} artworks",
     "about": "The project",
     "switchLanguage": "Passer en français",
     "tagline": "Memory: one of the last safeguards against barbarism",
@@ -545,7 +551,7 @@
       ]
     },
     "tarascon-1945": {
-      "title": "Disappearance during the Second World War",
+      "title": "Disappearances during the Second World War",
       "cause": "Disappearance during the Second World War",
       "location": "Germany · Magdeburg museum collection",
       "description": "The painting was moved to a salt mine for safekeeping during the Second World War. It has been missing since 1945 and is presumed destroyed. The exact circumstances remain uncertain; this record does not imply that other works disappeared in the same incident.",
