@@ -27,7 +27,7 @@ Les fichiers du site se trouvent dans `public/`.
 - `index.html` : structure des écrans, sans les notices des œuvres.
 - `config/oeuvres.json` : catalogue, œuvre d’accueil, récits, images et sources.
 - `config/translations/fr.json` : textes de l’interface en français.
-- `config/translations/en.json` : interface, notices et événements en anglais.
+- `config/translations/en.json` : interface, notices et évènements en anglais.
 - `ressources/oeuvres/<id-œuvre>.md` : détails et sources de la modale « En savoir plus sur l’œuvre ».
 - `assets/styles.css` : palette papier et olive, typographie et mise en page mobile.
 - `assets/oeuvres/<id-œuvre>/` : reproductions locales regroupées par œuvre :
@@ -77,17 +77,17 @@ et la fiche indique « Estimation non documentée ». Les valeurs d’un ensembl
 volé, les récompenses et les prix de reproductions ne sont pas des estimations
 individuelles. Les fourchettes éditoriales sont de 170–250 millions de dollars
 américains pour Le Concert et de 120–150 millions pour La Tempête sur la mer de
-Galilée. Les quatorze autres notices restent non documentées.
+Galilée. Les autres fiches ne comportent pas de fourchette de prix.
 L’accueil choisit une œuvre au hasard à chaque arrivée, y compris après un
 rechargement, en évitant celle de l’accueil précédent si le catalogue en contient
 plusieurs. Un changement de langue conserve l’œuvre affichée. Le bouton pour
 commencer la visite ouvre l’œuvre présentée sur cet accueil.
 
 Chaque œuvre référence un `disappearanceEventId` dans la liste `events` du même
-catalogue. Un événement définit la date (année `1945` ou date `1990-03-18`),
+catalogue. Un évènement définit la date (année `1945` ou date `1990-03-18`),
 les circonstances de la disparition, son contexte et ses sources. La fiche affiche
 la date et les circonstances dans la ligne « Disparition ».
-Les œuvres du même événement sont regroupées automatiquement, sans déduire un
+Les œuvres du même évènement sont regroupées automatiquement, sans déduire un
 lien à partir de leur seule date.
 Les informations incertaines restent signalées comme telles.
 Le catalogue réunit les treize pièces du vol Gardner de 1990 (cinq peintures,
@@ -97,6 +97,18 @@ Kunsthal de Rotterdam en 2012 : Le Pont de Charing Cross, Londres et Le Pont de
 Waterloo, Londres. Ces deux œuvres de la collection Triton sont datées de 1901 ;
 leur destruction éventuelle demeure incertaine. Les deux études de Degas pour le programme
 de 1884 sont deux œuvres distinctes, inventoriées `3.1.o.96` et `3.1.o.97`.
+
+Cinq autres tableaux portent le catalogue à 21 œuvres. La Femme à l’éventail,
+Paysage d’Auvers-sur-Oise et Fleurs de pavot sont signalés comme volés.
+Les archives conservent aussi Femme juive aux oranges, retrouvée en 2010 et
+revenue à Varsovie en 2011, et le Portrait d’Adele Bloch-Bauer I, restitué aux
+héritiers de Ferdinand Bloch-Bauer en 2006.
+
+Pour les œuvres de statut `found`, la présence d’une année de restitution
+documentée (`restitutionYear`) précise le libellé « Restituée ». Pour le portrait
+de Klimt, `kind: "seizure"` sur l’évènement indique que l’année 1938 est celle
+de la spoliation. La date de disparition du tableau de Gierymski reste connue
+à l’année près.
 
 Pour chaque œuvre, ajouter `public/ressources/oeuvres/<id-œuvre>.md`, avec le
 texte français suivi de la traduction anglaise après la ligne `<!-- en -->`.
@@ -116,7 +128,7 @@ Le lien « Soutenir le projet » du pied de page ouvre l’écran `#soutenir`.
 Cet écran annonce que les options de soutien sont en cours de création.
 
 Le clic sur une image ouvre une visionneuse, sur l’accueil, la fiche d’œuvre et la
-page d’événement. `image.largeSrc` fournit la reproduction en meilleure résolution ;
+page d’évènement. `image.largeSrc` fournit la reproduction en meilleure résolution ;
 la petite image sert de repli si elle n’est pas disponible. La visionneuse occupe
 toute la fenêtre et agrandit la reproduction au maximum sans la recadrer.
 L’auteur et la date de disparition sont indiqués dans son en-tête, séparément
@@ -133,7 +145,7 @@ les liens « Revenir à l’entrée » ont été retirés.
 
 Le bouton EN/FR change l’ensemble des contenus sans modifier le parcours de visite.
 La préférence de langue est conservée dans le navigateur. Pour traduire une nouvelle
-œuvre ou un nouvel événement, ajouter son identifiant à `artworks` ou `events` dans
+œuvre ou un nouvel évènement, ajouter son identifiant à `artworks` ou `events` dans
 `config/translations/en.json`. Les notices françaises du catalogue servent de repli.
 
 La visite privilégie les œuvres encore inédites dans le parcours courant. Une

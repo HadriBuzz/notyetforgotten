@@ -29,7 +29,7 @@
     "closeImage": "Close image",
     "artworkNavigation": "Browse artworks",
     "previousArtwork": "Previous artwork",
-    "randomArtwork": "Explore another lost artwork",
+    "randomArtwork": "Explore another artwork",
     "aboutSection": "The Not Yet Forgotten (NYF) project",
     "aboutTitleFirst": "Gone.",
     "aboutTitleLast": "Not forgotten.",
@@ -58,10 +58,10 @@
     "origin": "Origin",
     "attribution": "Attribution",
     "artistSection": "Artworks by artist",
-    "artistArtworks": "Missing works featured in the gallery",
+    "artistArtworks": "Works featured in the gallery",
     "artistCountOne": "{count} artwork in this gallery",
     "artistCountMany": "{count} artworks in this gallery",
-    "artistDescription": "This page brings together the artist’s missing works featured in this gallery. The selection may grow as the project develops.",
+    "artistDescription": "This page brings together works by this artist documented in the gallery. The selection may grow as the project develops.",
     "artistOriginDescription": "The maker of this work is unidentified. This grouping reflects its cultural origin rather than the name of an artist.",
     "artistAttributionDescription": "This grouping preserves the attribution “after”: the works follow models by the named artists and are not presented as having been made directly by them.",
     "disappearance": "Disappearance",
@@ -73,6 +73,9 @@
     "statusHistoricalDisappearance": "Disappeared in historical circumstances",
     "statusUnknown": "Unknown fate",
     "statusFound": "Found",
+    "statusRestituted": "Restituted",
+    "seizure": "Nazi seizure",
+    "seizureDate": "Date of seizure",
     "learnMore": "Learn more about the artwork",
     "closeDetails": "Close details",
     "detailsLoading": "Loading details…",
@@ -416,6 +419,119 @@
         "Kunsthal statement on the theft, reproduced by ArtsJournal"
       ],
       "statusNote": "Fate uncertain"
+    },
+    "modigliani-femme-eventail": {
+      "title": "Woman with a Fan",
+      "medium": "Oil on canvas",
+      "collection": "Musée d’Art moderne de la Ville de Paris",
+      "archive": "Archive · Paris · 20 May 2010",
+      "headline": "A fan held at shoulder height.",
+      "story": [
+        "Lunia Czechowska curls her fingers around the handle of a white fan. Its folds spread across her yellow dress. On the other side of the picture, her resting arm traces a long curve down to the edge of the canvas.",
+        "Modigliani painted Lunia several times. In this 1919 portrait he tilts her head slightly, extending the line of her neck against the red wall. Her barely sketched eyes seem to look beyond us.",
+        "On 20 May 2010, the portrait disappeared from the Musée d’Art moderne de la Ville de Paris along with four other paintings. Its fate remains unknown."
+      ],
+      "statusNote": "A claim that the painting was destroyed remains unconfirmed.",
+      "image": {
+        "alt": "Lunia Czechowska in a yellow dress holds an open white fan against her shoulder in front of a red wall.",
+        "credit": "The Yorck Project / Wikimedia Commons · Public domain"
+      },
+      "sourceLabels": [
+        "INTERPOL · Notice for the five stolen paintings",
+        "Christie’s · Lunia Czechowska in Modigliani’s portraits",
+        "Associated Press, The Guardian · Trial testimony, 2017",
+        "TF1 Info · Fourteen years after the theft, 2024"
+      ]
+    },
+    "cezanne-auvers": {
+      "title": "View of Auvers-sur-Oise",
+      "medium": "Oil on canvas",
+      "collection": "Ashmolean Museum, Oxford · Richard and Sophie Walzer Bequest",
+      "archive": "Archive · Oxford · 31 December 1999",
+      "headline": "A village between two bands of green.",
+      "story": [
+        "A pale wall runs along the lower edge of the village. In places the fronts of the houses merge with it. The eye follows the line, loses it behind the trees and picks it up again beneath an orange roof.",
+        "The name Auvers-sur-Oise has long been associated with this painting, though the exact spot remains uncertain. Cézanne’s catalogue raisonné dates it to 1879–1880 and gives it the broader title Groupe de maisons, paysage d’île de France.",
+        "On New Year’s Eve 1999, a thief took the painting from the Ashmolean Museum in Oxford during the fireworks. The landscape is still listed among the works sought by the FBI."
+      ],
+      "image": {
+        "alt": "Pale houses with grey and orange roofs stand among trees below green hills and a cloudy sky.",
+        "credit": "Société Paul Cezanne / Wikimedia Commons · Public domain"
+      },
+      "sourceLabels": [
+        "Société Paul Cezanne · Catalogue raisonné, FWN 134",
+        "The Guardian · The museum break-in, January 2000",
+        "FBI · National Stolen Art File, record 01154"
+      ]
+    },
+    "van-gogh-fleurs-de-pavot": {
+      "title": "Poppy Flowers",
+      "medium": "Oil on canvas",
+      "collection": "Mohamed Mahmoud Khalil Museum, Giza",
+      "archive": "Archive · Cairo · 21 August 2010",
+      "headline": "Two red flowers at the edge of the bouquet.",
+      "story": [
+        "Yellow fills much of the upper half of the painting. Two red poppies reach out to the left of the bouquet. One faces us, the other bends towards a few fallen flowers on the table.",
+        "In Paris, Vincent van Gogh painted bouquet after bouquet to explore how colours interact. Here, thick paint catches the light on the petals. The neck of the vase is barely visible in the shadows.",
+        "Stolen once and recovered, the painting disappeared again from the Khalil Museum on 21 August 2010. For a few hours that day, news of its recovery at Cairo airport circulated before the announcement was withdrawn."
+      ],
+      "statusNote": "Second theft. No recovery has been confirmed.",
+      "image": {
+        "alt": "A dark vase filled with small yellow flowers and red poppies against a brown background, with fallen flowers on the table.",
+        "credit": "Wikimedia Commons · Public domain"
+      },
+      "sourceLabels": [
+        "The Vincent van Gogh Gallery · Vase with Viscaria, F 324a",
+        "Martin Bailey, The Art Newspaper · The two thefts, 2021",
+        "Associated Press, CBS News · Retraction on 21 August 2010",
+        "Martin Bailey, The Art Newspaper · Missing Van Gogh paintings, 2025"
+      ],
+      "date": "1886 or 1887"
+    },
+    "klimt-adele-bloch-bauer-i": {
+      "title": "Portrait of Adele Bloch-Bauer I",
+      "medium": "Oil, gold and silver on canvas",
+      "collection": "Neue Galerie New York",
+      "archive": "Archive · Vienna · 1938",
+      "headline": "Where the dress merges with the chair.",
+      "story": [
+        "Adele’s hands meet near her face. The eye can follow the line of an arm as far as the bracelet. Below it, dress, chair and wall dissolve into a single expanse of gold.",
+        "In Vienna, Adele Bloch-Bauer hosted a salon and assembled an art collection with her husband Ferdinand. Klimt began sketching her portrait in 1903. More than a hundred preparatory drawings survive. The finished portrait of 1907 hung in Adele’s private rooms.",
+        "In 1938 the Nazis seized the portrait from Ferdinand Bloch-Bauer. For decades the public could see it in Vienna while the family remained dispossessed. In 2006 Austria returned it to his heirs. The Neue Galerie in New York acquired it that same year."
+      ],
+      "statusNote": "Returned to Ferdinand Bloch-Bauer’s heirs in 2006.",
+      "image": {
+        "alt": "Adele Bloch-Bauer clasps her hands near her face. Her dress is patterned with triangles and eyes against a field of golden spirals.",
+        "credit": "Neue Galerie New York / Wikimedia Commons · Public domain"
+      },
+      "sourceLabels": [
+        "Neue Galerie New York · Adele and her portrait",
+        "Neue Galerie New York · Provenance and dimensions",
+        "The Guardian · Arbitration over the five Klimts, January 2006",
+        "Albertina, Vienna · Catalogue entry and dimensions"
+      ]
+    },
+    "gierymski-femme-juive-aux-oranges": {
+      "title": "Jewish Woman with Oranges",
+      "medium": "Oil on canvas",
+      "collection": "National Museum in Warsaw",
+      "archive": "Archive · Warsaw · 1944",
+      "headline": "Oranges in the Warsaw mist.",
+      "story": [
+        "The seller carries a large basket in the crook of each arm. Her hands meet over a length of pale knitting. Beyond the railing, roofs and spires fade into blue-grey mist.",
+        "Gierymski places the woman directly before us. The red of her shawl reaches up to her chin. From one basket to the other, the oranges draw a line of light across the lower part of the picture.",
+        "In 1944 the painting disappeared from the National Museum in Warsaw. In 2010 the painting was recognised in a German auction catalogue. On 27 July 2011 the orange seller returned to the museum, where months of conservation work lay ahead."
+      ],
+      "statusNote": "Identified in 2010 and back in Warsaw in 2011.",
+      "image": {
+        "alt": "A seller in a reddish-brown shawl carries a basket of oranges on each arm. The rooftops of Warsaw fade into the mist behind her.",
+        "credit": "Muzeum Narodowe w Warszawie / Wikimedia Commons · Public domain"
+      },
+      "sourceLabels": [
+        "National Museum in Warsaw · Collection record for MP 5526",
+        "National Museum in Warsaw · Ten years after the painting’s return",
+        "Wikimedia Commons · Reproduction record and dimensions"
+      ]
     }
   },
   "events": {
@@ -446,6 +562,59 @@
         "Kunsthal — the Avant-gardes exhibition",
         "Kunsthal director’s statement, reproduced by ArtsJournal",
         "DutchNews — uncertainty over the destruction"
+      ]
+    },
+    "mam-paris-2010": {
+      "title": "The theft at the Musée d’Art moderne de la Ville de Paris",
+      "cause": "Theft from the Musée d’Art moderne de la Ville de Paris",
+      "location": "Paris, France",
+      "description": "On the night of 19–20 May 2010, a burglar took five paintings by Braque, Léger, Matisse, Modigliani and Picasso. At the 2017 trial, one defendant claimed to have destroyed the paintings. His account was disputed. The fate of the five works remains uncertain.",
+      "sourceLabels": [
+        "INTERPOL · Notice for the five stolen paintings",
+        "Associated Press, The Guardian · Trial testimony, 2017"
+      ]
+    },
+    "ashmolean-1999": {
+      "title": "The New Year’s Eve theft at the Ashmolean Museum",
+      "cause": "Theft from the Ashmolean Museum",
+      "location": "Oxford, United Kingdom",
+      "description": "On 31 December 1999, as fireworks marked the arrival of the year 2000, a thief broke into the Ashmolean Museum. The FBI lists the Cézanne landscape taken that night under reference number 01154.",
+      "sourceLabels": [
+        "The Guardian · The museum break-in, January 2000",
+        "Société Paul Cezanne · Catalogue raisonné, FWN 134",
+        "FBI · National Stolen Art File, record 01154"
+      ]
+    },
+    "khalil-2010": {
+      "title": "The second theft of Poppy Flowers from the Khalil Museum",
+      "cause": "Theft from the Mohamed Mahmoud Khalil Museum",
+      "location": "Giza, Greater Cairo, Egypt",
+      "description": "On 21 August 2010, during museum opening hours, the canvas was cut from its frame. Egypt’s culture minister announced its recovery at Cairo airport, then withdrew the statement that same day. In 2025, The Art Newspaper still listed the painting as missing.",
+      "sourceLabels": [
+        "Associated Press, CBS News · Retraction on 21 August 2010",
+        "Martin Bailey, The Art Newspaper · The two thefts, 2021",
+        "Martin Bailey, The Art Newspaper · Missing Van Gogh paintings, 2025"
+      ]
+    },
+    "bloch-bauer-1938": {
+      "title": "The Nazi seizure of the Bloch-Bauer collection",
+      "cause": "Nazi seizure of Ferdinand Bloch-Bauer’s collection",
+      "location": "Vienna, Austria",
+      "description": "In 1938 the Nazis seized works from Ferdinand Bloch-Bauer’s collection in Vienna. Klimt’s first portrait of Adele entered the Belvedere in 1941. In 2006 Austria returned five paintings by Klimt to Ferdinand Bloch-Bauer’s heirs.",
+      "sourceLabels": [
+        "Neue Galerie New York · Provenance and dimensions",
+        "The Guardian · Arbitration over the five Klimts, January 2006",
+        "Neue Galerie New York · Adele and her portrait"
+      ]
+    },
+    "varsovie-mnw-1944": {
+      "title": "The looting of the National Museum in Warsaw",
+      "cause": "Disappearance during the looting of the National Museum in Warsaw",
+      "location": "Warsaw, Poland",
+      "description": "In 1944, during the Warsaw Uprising, Gierymski’s orange seller was still in the museum. After the uprising was crushed, German forces looted the collections. The trail of the painting went cold until it resurfaced in Germany in 2010.",
+      "sourceLabels": [
+        "National Museum in Warsaw · Ten years after the painting’s return",
+        "National Museum in Warsaw · Collection record for MP 5526"
       ]
     }
   },
