@@ -9,12 +9,13 @@ window.initNYF = function initNYF(catalogue, dictionaries, embeddedDetails) {
   const artists = new Map((catalogue.artists || []).map((artist) => [artist.id, artist]));
   if (byId.size !== artworks.length) throw new Error('Les identifiants des œuvres doivent être uniques.');
   if (artists.size !== (catalogue.artists || []).length) throw new Error('Les identifiants des artistes doivent être uniques.');
-  if (artworks.some((artwork) => !events.has(artwork.disappearanceEventId))) throw new Error('Chaque œuvre doit être liée à un événement de disparition.');
+  if (artworks.some((artwork) => !events.has(artwork.disappearanceEventId))) throw new Error('Chaque œuvre doit être liée à un évènement de disparition.');
   if (artworks.some((artwork) => !artists.has(artwork.artistId))) throw new Error('Chaque œuvre doit être liée à un artiste ou une attribution.');
   let featuredId = null;
   let lastFeaturedId = null;
   const state = { screen: 'home', history: [], position: -1, language: 'fr', eventId: null, artistId: null };
-  let screenBeforeSupport = 'home';
+  const routes = new Map([['#artistes', 'artists'], ['#evenements', 'events'], ['#soutenir', 'support']]);
+  let screenBeforeRoute = null;
   const storageKey = 'nyf-visit-v1';
   const dialog = select('[data-lightbox]');
   const detailsDialog = select('[data-details-dialog]');
@@ -103,6 +104,46 @@ window.initNYF = function initNYF(catalogue, dictionaries, embeddedDetails) {
     return t(artist.kind === 'origin' ? 'origin' : artist.kind === 'after' ? 'attribution' : 'artist');
   }
 
+  function renderIndex(group) {
+    const byArtist = group === 'artists';
+    const items = byArtist ? [...artists.values()].filter((item) => item.kind === 'artist') : [...events.values()];
+    const entries = items.map((item) => localize(item, group));
+    entries.sort(byArtist
+      ? (a, b) => a.name.localeCompare(b.name, state.language)
+      : (a, b) => a.date.localeCompare(b.date));
+
+    const counts = new Map();
+    for (const artwork of artworks) {
+      const id = byArtist ? artwork.artistId : artwork.disappearanceEventId;
+      counts.set(id, (counts.get(id) || 0) + 1);
+    }
+    const list = select(`[data-index="${group}"]`);
+    list.replaceChildren(...entries.map((item) => {
+      const row = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = byArtist ? `#artist-${item.id}` : `#event-${item.id}`;
+      const label = document.createElement('span');
+      label.className = 'nyf-index-label';
+      label.textContent = byArtist ? item.name : item.title;
+      if (!byArtist) {
+        const year = document.createElement('time');
+        year.dateTime = item.date;
+        year.textContent = item.date.slice(0, 4);
+        link.append(year);
+      }
+      const count = counts.get(item.id) || 0;
+      const total = document.createElement('span');
+      total.className = 'nyf-index-count';
+      total.textContent = t(count === 1 ? 'workCountOne' : 'workCountMany', { count });
+      const arrow = document.createElement('span');
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '→';
+      link.append(label, total, arrow);
+      row.append(link);
+      return row;
+    }));
+  }
+
   function currentArtwork() {
     return artworkById(state.history[state.position]);
   }
@@ -183,10 +224,15 @@ window.initNYF = function initNYF(catalogue, dictionaries, embeddedDetails) {
     select('[data-work-title]').textContent = artwork.title;
     const artist = localize(artists.get(artwork.artistId), 'artists');
     select('[data-work-creator-label]').textContent = artistKind(artist);
-    const artistLink = select('[data-work-artist-link]');
-    artistLink.textContent = `${artist.name} ↗`;
-    artistLink.dataset.artistId = artist.id;
-    artistLink.href = `#artist-${artist.id}`;
+    const creator = select('[data-work-creator]');
+    if (artist.kind === 'artist') {
+      const link = document.createElement('a');
+      link.textContent = `${artist.name} ↗`;
+      link.href = `#artist-${artist.id}`;
+      creator.replaceChildren(link);
+    } else {
+      creator.textContent = artist.name;
+    }
     select('[data-work-dimensions]').textContent = artwork.dimensions || t('dimensionsUnknown');
     select('[data-work-valuation]').textContent = valuationText(artwork);
     const valuation = validValuation(artwork);
@@ -272,7 +318,6 @@ window.initNYF = function initNYF(catalogue, dictionaries, embeddedDetails) {
     const feedback = select('[data-details-feedback]');
     select('[data-details-title]').textContent = artwork.title;
     const eventLink = select('[data-details-event]');
-    eventLink.dataset.eventId = artwork.disappearanceEventId;
     eventLink.href = `#event-${artwork.disappearanceEventId}`;
     content.replaceChildren();
     feedback.textContent = t('detailsLoading');
@@ -373,12 +418,14 @@ window.initNYF = function initNYF(catalogue, dictionaries, embeddedDetails) {
 
   function render(announce = false) {
     const artwork = currentArtwork();
-    if (['work', 'event', 'artist'].includes(state.screen) && !artwork) state.screen = 'home';
     if (state.screen === 'event' && !events.has(state.eventId)) state.screen = 'work';
     if (state.screen === 'artist' && !artists.has(state.artistId)) state.screen = 'work';
+    if (state.screen === 'work' && !artwork) state.screen = 'home';
+    root.querySelectorAll('[data-action="back-artwork"]').forEach((button) => { button.hidden = !artwork; });
     document.documentElement.lang = state.language;
     root.lang = state.language;
-    document.title = t('pageTitle');
+    const indexTitle = state.screen === 'artists' ? t('browseArtists') : state.screen === 'events' ? t('browseEvents') : null;
+    document.title = indexTitle ? `${indexTitle} — Not Yet Forgotten (NYF)` : t('pageTitle');
     document.querySelector('meta[name="description"]')?.setAttribute('content', t('pageDescription'));
     root.querySelectorAll('[data-i18n]').forEach((element) => { element.textContent = t(element.dataset.i18n); });
     root.querySelectorAll('[data-i18n-aria]').forEach((element) => { element.setAttribute('aria-label', t(element.dataset.i18nAria)); });
@@ -391,12 +438,14 @@ window.initNYF = function initNYF(catalogue, dictionaries, embeddedDetails) {
     root.querySelectorAll('[data-nyf-view]').forEach((view) => { view.hidden = view.dataset.nyfView !== state.screen; });
     if (state.screen === 'home') renderFeatured();
     if (state.screen === 'work') renderArtwork(artwork);
+    if (indexTitle) renderIndex(state.screen);
     if (state.screen === 'event') renderEvent();
     if (state.screen === 'artist') renderArtist();
     renderZoomCaption();
-    root.querySelectorAll('.nyf-header [data-action]').forEach((button) => {
-      const screen = button.dataset.action === 'visit' ? 'work' : button.dataset.action;
-      if (screen === state.screen || (screen === 'work' && ['event', 'artist'].includes(state.screen))) button.setAttribute('aria-current', 'page');
+    root.querySelectorAll('.nyf-header .nyf-nav, .nyf-header .nyf-brand').forEach((button) => {
+      const screen = button.dataset.action === 'visit' ? 'work' : button.dataset.action || routes.get(button.hash);
+      if (screen === state.screen) button.setAttribute('aria-current', 'page');
+      else if ((screen === 'artists' && state.screen === 'artist') || (screen === 'events' && state.screen === 'event')) button.setAttribute('aria-current', 'location');
       else button.removeAttribute('aria-current');
     });
     if (announce) {
@@ -405,12 +454,12 @@ window.initNYF = function initNYF(catalogue, dictionaries, embeddedDetails) {
         : state.screen === 'event' ? localize(events.get(state.eventId), 'events').title
         : state.screen === 'artist' ? localize(artists.get(state.artistId), 'artists').name
         : state.screen === 'about' ? t('aboutSection')
-        : state.screen === 'support' ? t('supportProject') : t('homeSection');
+        : state.screen === 'support' ? t('supportProject') : indexTitle || t('homeSection');
     }
   }
 
   function persist() {
-    const snapshot = { ...state, screen: state.screen === 'support' ? screenBeforeSupport : state.screen, history: [...state.history] };
+    const snapshot = { ...state, screen: screenBeforeRoute || state.screen, history: [...state.history] };
     try { sessionStorage.setItem(storageKey, JSON.stringify(snapshot)); } catch (_) { /* Storage may be unavailable in an embedded preview. */ }
     try { localStorage.setItem('nyf-language', state.language); } catch (_) { /* The current language still works in memory. */ }
     if (window.openai && window.openai.setWidgetState) {
@@ -429,6 +478,7 @@ window.initNYF = function initNYF(catalogue, dictionaries, embeddedDetails) {
     cancelWorkTransition?.();
     cancelPageTransition?.();
     if (snapshot.screen === 'home' && state.screen !== 'home') featuredId = null;
+    screenBeforeRoute = null;
     state.screen = snapshot.screen;
     state.history = [...snapshot.history];
     state.position = snapshot.position;
@@ -438,21 +488,52 @@ window.initNYF = function initNYF(catalogue, dictionaries, embeddedDetails) {
     render();
   }
 
-  function syncSupportRoute() {
-    if (window.location.hash === '#soutenir') {
-      if (state.screen === 'support') return;
-      cancelWorkTransition?.();
-      cancelPageTransition?.();
-      screenBeforeSupport = state.screen;
-      state.screen = 'support';
-      render(true);
-      select('#nyf-support-title').focus({ preventScroll: true });
-      root.scrollIntoView({ block: 'start', behavior: 'instant' });
-    } else if (state.screen === 'support') {
-      state.screen = screenBeforeSupport;
-      render(true);
-      select('[data-support-link]').focus({ preventScroll: true });
+  function syncRoute(navigating = false) {
+    const hash = window.location.hash;
+    let screen = routes.get(hash);
+    const [, type, id] = hash.match(/^#(artist|event)-(.+)$/) || [];
+    if ((type === 'artist' && artists.has(id)) || (type === 'event' && events.has(id))) {
+      screen = type;
+      state[`${type}Id`] = id;
     }
+    if (!screen && !screenBeforeRoute) return;
+    if (detailsDialog.open) detailsDialog.close();
+    if (dialog.open) dialog.close();
+    cancelWorkTransition?.();
+    cancelPageTransition?.();
+    const previousScreen = state.screen;
+    if (screen) {
+      screenBeforeRoute ??= previousScreen;
+      state.screen = screen;
+    } else {
+      state.screen = screenBeforeRoute;
+      screenBeforeRoute = null;
+    }
+    showPage(previousScreen, navigating && previousScreen !== state.screen);
+    if (navigating) persist();
+    if (!screen && previousScreen === 'support') {
+      select('[data-support-link]').focus({ preventScroll: true });
+    } else {
+      focusPage();
+    }
+  }
+
+  function showPage(previousScreen, animate) {
+    if (!animate || reduceMotion()) {
+      render(true);
+      return;
+    }
+    const previousHeight = select('main').getBoundingClientRect().height;
+    const outgoing = snapshot(select(`[data-nyf-view="${previousScreen}"]`), 'nyf-view-outgoing');
+    render(true);
+    void revealPage(outgoing, previousHeight);
+  }
+
+  function focusPage() {
+    const view = select(`[data-nyf-view="${state.screen}"]`);
+    const target = view.querySelector('[tabindex="-1"]') || view.querySelector('button:not(:disabled)');
+    target?.focus({ preventScroll: true });
+    root.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 
   function visitArtwork(id) {
@@ -525,13 +606,13 @@ window.initNYF = function initNYF(catalogue, dictionaries, embeddedDetails) {
     const incoming = select(`[data-nyf-view="${state.screen}"]`);
     main.style.minHeight = `${Math.max(previousHeight, main.getBoundingClientRect().height)}px`;
     main.setAttribute('aria-busy', 'true');
-    incoming.style.visibility = 'hidden';
+    incoming.style.opacity = '0';
     main.append(outgoing);
     const animations = [];
     const cleanup = () => {
       animations.forEach((animation) => animation.cancel());
       outgoing.remove();
-      incoming.style.visibility = '';
+      incoming.style.opacity = '';
       main.style.minHeight = '';
       main.removeAttribute('aria-busy');
       cancelPageTransition = null;
@@ -540,7 +621,7 @@ window.initNYF = function initNYF(catalogue, dictionaries, embeddedDetails) {
     try {
       await Promise.all([...incoming.querySelectorAll('img')].map((image) => image.decode().catch(() => {})));
       if (cancelPageTransition !== cleanup) return;
-      incoming.style.visibility = '';
+      incoming.style.opacity = '';
       animations.push(
         outgoing.animate([{ opacity: 1 }, { opacity: 0 }], { ...motion, duration: motion.duration * .45, fill: 'forwards' }),
         incoming.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { ...motion, duration: motion.duration * .8, delay: motion.duration * .2, fill: 'backwards' }),
@@ -657,11 +738,7 @@ window.initNYF = function initNYF(catalogue, dictionaries, embeddedDetails) {
       if (artwork && state.screen === 'work') void openDetails(artwork);
       return;
     }
-    if (action === 'event' && detailsDialog.open) detailsDialog.close();
     const previousScreen = state.screen;
-    const main = select('main');
-    const previousHeight = main.getBoundingClientRect().height;
-    const outgoing = !reduceMotion() && action !== 'language' ? snapshot(select(`[data-nyf-view="${previousScreen}"]`), 'nyf-view-outgoing') : null;
     switch (action) {
       case 'home': featuredId = null; state.screen = 'home'; break;
       case 'about': state.screen = 'about'; break;
@@ -673,30 +750,19 @@ window.initNYF = function initNYF(catalogue, dictionaries, embeddedDetails) {
         }
         else state.screen = 'work';
         break;
-      case 'event':
-        event.preventDefault();
-        if (!events.has(button.dataset.eventId)) return;
-        state.eventId = button.dataset.eventId;
-        state.screen = 'event';
-        break;
-      case 'artist':
-        event.preventDefault();
-        if (!artists.has(button.dataset.artistId)) return;
-        state.artistId = button.dataset.artistId;
-        state.screen = 'artist';
-        break;
       case 'back-artwork': state.screen = 'work'; break;
       case 'open-artwork': visitArtwork(button.dataset.artworkId); break;
       default: return;
     }
-    if (previousScreen === 'support' && state.screen !== previousScreen) {
-      window.history.replaceState(window.history.state, '', window.location.href.split('#')[0]);
+    if (screenBeforeRoute && state.screen !== previousScreen) {
+      screenBeforeRoute = null;
+      const url = window.location.href.split('#')[0];
+      if (action === 'open-artwork') window.history.pushState(window.history.state, '', url);
+      else window.history.replaceState(window.history.state, '', url);
     }
-    render(true);
+    showPage(previousScreen, state.screen !== previousScreen || action === 'home');
     persist();
-    if (state.screen !== previousScreen) select(`[data-nyf-view="${state.screen}"] button:not(:disabled)`)?.focus({ preventScroll: true });
-    if (state.screen !== previousScreen) root.scrollIntoView({ block: 'start', behavior: 'instant' });
-    if (outgoing && (state.screen !== previousScreen || action === 'home')) void revealPage(outgoing, previousHeight);
+    if (state.screen !== previousScreen) focusPage();
   });
 
   detailsDialog.addEventListener('close', () => {
@@ -764,9 +830,9 @@ window.initNYF = function initNYF(catalogue, dictionaries, embeddedDetails) {
   restore(window.openai?.widgetState?.privateContent);
   window.addEventListener('openai:set_globals', (event) => {
     restore(event.detail?.globals?.widgetState?.privateContent);
-    syncSupportRoute();
+    syncRoute();
   });
-  window.addEventListener('hashchange', syncSupportRoute);
+  window.addEventListener('hashchange', () => syncRoute(true));
   render();
-  syncSupportRoute();
+  syncRoute();
 };

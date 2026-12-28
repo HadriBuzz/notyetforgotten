@@ -28,6 +28,8 @@
         </button>
         <nav data-i18n-aria="mainNavigation" aria-label="Navigation principale">
           <button class="nyf-nav" type="button" data-action="visit" data-i18n="explore" disabled>Explorer</button>
+          <a class="nyf-nav" href="#artistes" data-i18n="browseArtists">Artistes</a>
+          <a class="nyf-nav" href="#evenements" data-i18n="browseEvents">Évènements</a>
           <button class="nyf-nav" type="button" data-action="about" data-i18n="about">Le projet</button>
           <button class="nyf-language" type="button" data-action="language" data-i18n-aria="switchLanguage" aria-label="Switch to English" lang="en" disabled>EN</button>
         </nav>
@@ -79,7 +81,7 @@
                   <p class="nyf-work-subtitle" data-work-headline></p>
                   <div data-work-story></div>
                   <dl class="nyf-record">
-                    <div><dt data-work-creator-label>Artiste</dt><dd><a class="nyf-artist-link" href="#artist" data-action="artist" data-work-artist-link></a></dd></div>
+                    <div><dt data-work-creator-label>Artiste</dt><dd data-work-creator></dd></div>
                     <div><dt data-i18n="dimensions">Dimensions</dt><dd data-work-dimensions></dd></div>
                     <div><dt data-i18n="valuation">Estimation</dt><dd><span data-work-valuation></span><span class="nyf-valuation-note" data-work-valuation-note hidden></span></dd></div>
                     <div><dt data-i18n="medium">Technique</dt><dd data-work-medium></dd></div>
@@ -99,24 +101,34 @@
             </div>
           </div>
         </div>
+        <section class="nyf-index" data-nyf-view="artists" aria-labelledby="nyf-artists-title" hidden>
+          <h1 id="nyf-artists-title" tabindex="-1" data-i18n="browseArtists">Artistes</h1>
+          <ul data-index="artists"></ul>
+        </section>
+        <section class="nyf-index" data-nyf-view="events" aria-labelledby="nyf-events-title" hidden>
+          <h1 id="nyf-events-title" tabindex="-1" data-i18n="browseEvents">Évènements</h1>
+          <ul data-index="events"></ul>
+        </section>
         <div data-nyf-view="event" hidden>
+          <a class="nyf-back" href="#evenements"><span aria-hidden="true">←</span> <span data-i18n="allEvents">Tous les évènements</span></a>
           <button class="nyf-back" type="button" data-action="back-artwork"><span aria-hidden="true">←</span> <span data-i18n="backArtwork">Revenir à l’œuvre</span></button>
-          <section class="nyf-event" data-i18n-aria="eventSection" aria-label="Événement de disparition">
-            <p class="nyf-eyebrow" data-i18n="eventSection">Événement de disparition</p>
-            <h2 class="nyf-detail-title" data-event-title></h2>
+          <section class="nyf-event" data-i18n-aria="eventSection" aria-label="Évènement de disparition">
+            <p class="nyf-eyebrow" data-i18n="eventSection">Évènement de disparition</p>
+            <h2 class="nyf-detail-title" data-event-title tabindex="-1"></h2>
             <p class="nyf-event-meta"><time data-event-date></time> · <span data-event-location></span></p>
             <p class="nyf-story" data-event-description></p>
             <div class="nyf-sources" data-event-sources data-i18n-aria="historicalSources" aria-label="Sources historiques"></div>
-            <h3 class="nyf-event-heading" data-i18n="eventArtworks">Œuvres de cet événement présentes dans la galerie</h3>
+            <h3 class="nyf-event-heading" data-i18n="eventArtworks">Œuvres de cet évènement présentes dans la galerie</h3>
             <div class="nyf-event-grid" data-event-artworks></div>
-            <p class="nyf-story" data-event-empty data-i18n="eventEmpty" hidden>Aucune autre œuvre de cet événement n’est encore présente dans la galerie.</p>
+            <p class="nyf-story" data-event-empty data-i18n="eventEmpty" hidden>Aucune autre œuvre de cet évènement n’est encore présente dans la galerie.</p>
           </section>
         </div>
         <div data-nyf-view="artist" hidden>
+          <a class="nyf-back" href="#artistes"><span aria-hidden="true">←</span> <span data-i18n="allArtists">Tous les artistes</span></a>
           <button class="nyf-back" type="button" data-action="back-artwork"><span aria-hidden="true">←</span> <span data-i18n="backArtwork">Revenir à l’œuvre</span></button>
           <section class="nyf-event" data-i18n-aria="artistSection" aria-label="Œuvres par artiste">
             <p class="nyf-eyebrow" data-artist-kind></p>
-            <h2 class="nyf-detail-title" data-artist-title></h2>
+            <h2 class="nyf-detail-title" data-artist-title tabindex="-1"></h2>
             <p class="nyf-event-meta" data-artist-count></p>
             <p class="nyf-story" data-artist-description></p>
             <h3 class="nyf-event-heading" data-i18n="artistArtworks">Œuvres disparues présentes dans la galerie</h3>
@@ -159,7 +171,7 @@
       </header>
       <p class="nyf-details-feedback" role="status" data-details-feedback></p>
       <div class="nyf-details-content" data-details-content></div>
-      <a class="nyf-details-event" href="#event" data-action="event" data-details-event data-i18n="seeEvent">Voir l’événement</a>
+      <a class="nyf-details-event" href="#event" data-details-event data-i18n="seeEvent">Voir l’évènement</a>
     </dialog>
     <dialog class="nyf-lightbox" data-lightbox aria-labelledby="nyf-lightbox-title" aria-describedby="nyf-lightbox-meta">
       <div class="nyf-lightbox-header">
